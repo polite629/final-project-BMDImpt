@@ -49,7 +49,7 @@ class BddCacheKey
 {
 public:
    // TODO: define constructor(s)
-   BddCacheKey() {}
+   BddCacheKey() : _f(0), _g(0), _h(0) {}
    BddCacheKey(size_t f, size_t g, size_t h) : _f(f), _g(g), _h(h) {}
 
    // TODO: implement "()" and "==" operators

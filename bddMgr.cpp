@@ -9,6 +9,7 @@
 #include <fstream>
 #include <iomanip>
 #include <cassert>
+#include <algorithm>
 #include "bddNode.h"
 #include "bddMgr.h"
 
@@ -17,7 +18,7 @@ using namespace std;
 //----------------------------------------------------------------------
 //    Global variables
 //----------------------------------------------------------------------
-BddMgr* bddMgr = new BddMgr;
+BddMgr* bddMgr = 0;
 
 //----------------------------------------------------------------------
 //    External functions
@@ -84,15 +85,33 @@ BddMgr::restart()
 void
 BddMgr::reset()
 {
-   // TODO
    _supports.clear();
    _bddArr.clear();
    _bddMap.clear();
+   _computedTable.reset();
+
+   // Static terminal handles must release their references while the
+   // terminal node is still alive.
+   BddNode empty;
+   BddNode::_one = empty;
+   BddNode::_zero = empty;
+
+   // Parents always have a higher level than their children. Deleting in
+   // descending level order keeps child nodes alive while parent handles
+   // release their references.
+   vector<BddNodeInt*> nodes;
    BddHash::iterator bi = _uniqueTable.begin();
    for (; bi != _uniqueTable.end(); ++bi)
-      delete (*bi).second;
+      nodes.push_back((*bi).second);
+   sort(nodes.begin(), nodes.end(),
+        [](const BddNodeInt* a, const BddNodeInt* b) {
+           return a->_level > b->_level;
+        });
+   for (size_t i = 0; i < nodes.size(); ++i)
+      delete nodes[i];
+
    _uniqueTable.reset();
-   _computedTable.reset();
+   BddNodeInt::_terminal = 0;
 }
 
 // [Note] Remeber to check "isNegEdge" when return BddNode!!!!!

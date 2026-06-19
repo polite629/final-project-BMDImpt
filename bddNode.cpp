@@ -362,6 +362,33 @@ BddNode::containNodeRecur(unsigned bLevel, unsigned eLevel) const
 }     
    
 size_t
+BddNode::countNodes() const
+{
+   set<size_t> nodes;
+   countNodesRecur(nodes);
+   return nodes.size();
+}
+
+size_t
+BddNode::countNodes(const vector<BddNode>& roots)
+{
+   set<size_t> nodes;
+   for (size_t i = 0; i < roots.size(); ++i)
+      roots[i].countNodesRecur(nodes);
+   return nodes.size();
+}
+
+void
+BddNode::countNodesRecur(set<size_t>& nodes) const
+{
+   if (_node == 0 || isTerminal()) return;
+   size_t key = _node & BDD_NODE_PTR_MASK;
+   if (!nodes.insert(key).second) return;
+   getLeft().countNodesRecur(nodes);
+   getRight().countNodesRecur(nodes);
+}
+
+size_t
 BddNode::countCube() const
 {  
    map<size_t, size_t> numCubeMap;
@@ -593,4 +620,3 @@ BddNode::getLabel() const
 
    return str.str();
 }
-

@@ -1,0 +1,7 @@
+*.o
+testBdd
+.depend.mak
+core
+core.*
+i.dot
+i.png

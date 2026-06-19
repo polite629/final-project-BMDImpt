@@ -11,6 +11,7 @@
 
 #include <vector>
 #include <map>
+#include <set>
 #include <iostream>
 
 using namespace std;
@@ -82,6 +83,8 @@ public:
    BddNode exist(unsigned l) const;
    BddNode nodeMove(unsigned fLevel, unsigned tLevel, bool& isMoved) const;
    size_t countCube() const;
+   size_t countNodes() const;
+   static size_t countNodes(const vector<BddNode>&);
    BddNode getCube(size_t ith=0) const;
    vector<BddNode> getAllCubes() const;
    string toString() const;
@@ -113,6 +116,7 @@ private:
    BddNode nodeMoveRecur(unsigned f, unsigned t, map<size_t, size_t>&) const;
    bool containNode(unsigned b, unsigned e) const;
    bool containNodeRecur(unsigned b, unsigned e) const;
+   void countNodesRecur(set<size_t>& nodes) const;
    size_t countCubeRecur(bool phase, map<size_t, size_t>& numCubeMap) const;
    bool getCubeRecur(bool p, size_t& ith, size_t target, BddNode& res) const;
    void getAllCubesRecur(bool p, BddNode& c, vector<BddNode>& aCubes) const;
