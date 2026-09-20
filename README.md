@@ -19,12 +19,4 @@ make
 
 原始 RicBDD 專案：<https://github.com/ric2k1/RicBDD>
 
-## 組員與聯絡方式
-
-| 姓名 | E-mail | 其他聯絡方式 |
-|---|---|---|
-| **陳宗禮** | **polite0629@gmail.com** | **0968795162** |
-
-Demo 影片：**https://youtu.be/Ia7Abu4DDGw**
-
 ---
